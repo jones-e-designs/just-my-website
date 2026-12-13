@@ -1,9 +1,9 @@
 === Just My Website ===
 Contributors: Jones E Designs
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,21 @@ Captain Max can look after your Just My Website site for you: https://captainmax
 * Theme image: original artwork for Jones E Designs.
 
 == Changelog ==
+
+= 1.4.5 =
+* Full-width sections now apply only to page and post content. HTML boxes in the Blocksy header, footer and mobile menu, and post comments, keep their natural size instead of stretching across the screen.
+* Plugin checklist: FluentSnippets replaces Code Snippets as the required snippet manager. Code Snippets still counts while snippets move over, and is now on the shelf.
+* Plugin checklist: Fluent Boards and WP to Buffer join the shelf.
+
+= 1.4.4 =
+* The setup page (Appearance › Just My Website) shows the current theme image right after an update, instead of an old saved copy.
+* Updated the image description.
+
+= 1.4.3 =
+* Section backgrounds reach both edges of the screen by default, while content stays at the page width. Works with or without alignfull, and inside a wrapper such as <main>.
+* Edge to edge: tick "Edge to edge" on a page (or set the jmw_edge page meta) for content that goes all the way across; add jmw-edge to one section for the same. jmw-contained keeps a coloured box inside the page width.
+* Plugin checklist: Classic Editor moves to the shelf, joined by Blocksy Companion (Premium), FluentHub, UsersWP and PWA for WP. Blocksy Companion (Premium) counts as Blocksy Companion. Required plugins can be skipped (and un-skipped); the dashboard notice only shows for required plugins that are missing and not skipped.
+* New theme image.
 
 = 1.4.2 =
 * Customizer settings can be read and changed over the REST API by people who can use the Customizer, with a change history and undo.

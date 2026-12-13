@@ -24,7 +24,7 @@ function jmw_plugin_list() {
 	$list = array(
 		array( 'slug' => 'blocksy-companion', 'name' => 'Blocksy Companion', 'group' => 'required', 'source' => 'wporg', 'also' => array( 'blocksy-companion-pro', 'Blocksy Companion (Premium)', 'Blocksy Companion Pro' ), 'why' => 'Extra Blocksy features used by this theme. Blocksy Companion (Premium) counts too.' ),
 		array( 'slug' => 'classic-widgets', 'name' => 'Classic Widgets', 'group' => 'required', 'source' => 'wporg', 'why' => 'The classic widget screen, used for the footer.' ),
-		array( 'slug' => 'code-snippets', 'name' => 'Code Snippets', 'group' => 'required', 'source' => 'wporg', 'why' => 'Holds all custom CSS and code, one named snippet per job.' ),
+		array( 'slug' => 'easy-code-manager', 'name' => 'FluentSnippets', 'group' => 'required', 'source' => 'wporg', 'also' => array( 'code-snippets', 'Fluent Snippets', 'Code Snippets' ), 'why' => 'Holds all custom CSS and code, one named snippet per job. Code Snippets still counts while migrating.' ),
 		array( 'slug' => 'honeypot', 'name' => 'WP Armour', 'group' => 'required', 'source' => 'wporg', 'why' => 'Stops spam on forms and the login page.' ),
 		array( 'slug' => 'autodescription', 'name' => 'The SEO Framework', 'group' => 'required', 'source' => 'wporg', 'why' => 'Page titles, descriptions and search settings.' ),
 		array( 'slug' => 'redirection', 'name' => 'Redirection', 'group' => 'required', 'source' => 'wporg', 'why' => 'Keeps old addresses working when a page moves.' ),
@@ -39,6 +39,9 @@ function jmw_plugin_list() {
 		array( 'slug' => 'fluenthub', 'name' => 'FluentHub', 'group' => 'shelf', 'source' => 'premium', 'also' => array( 'FluentHub', 'fluent-hub' ), 'url' => 'https://wpmanageninja.com/fluenthub/', 'why' => 'One dashboard for the Fluent plugins, and a way for AI assistants to work with them.' ),
 		array( 'slug' => 'userswp', 'name' => 'UsersWP', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Member logins, sign-up and profiles, when the site needs them.' ),
 		array( 'slug' => 'pwa-for-wp', 'name' => 'PWA for WP', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Lets visitors add the site to their phone like an app.' ),
+		array( 'slug' => 'code-snippets', 'name' => 'Code Snippets', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Legacy snippet manager for older sites while moving snippets to FluentSnippets.' ),
+		array( 'slug' => 'fluent-boards', 'name' => 'Fluent Boards', 'group' => 'shelf', 'source' => 'wporg', 'also' => array( 'fluent-boards-pro', 'Fluent Boards Pro', 'Fluent Boards - Project Management Tool' ), 'why' => 'Visual project and task boards inside WordPress.' ),
+		array( 'slug' => 'wp-to-buffer', 'name' => 'WP to Buffer', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Automatically shares new blog posts to social media through Buffer.' ),
 	);
 	return apply_filters( 'jmw_plugin_list', $list );
 }

@@ -5,9 +5,9 @@
  * Author: Jones E Designs
  * Author URI: https://jonesedesigns.com
  * Template: blocksy
- * Version: 1.4.4
+ * Version: 1.4.5
  * Requires at least: 6.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * License: GNU General Public License v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,17 +22,20 @@
  *  - .jmw-edge        one section whose content also goes edge to edge.
  *  - body.jmw-edge-page   the whole page edge to edge ("Edge to edge" box on the edit screen).
  * A wrapper around all of a page's sections (<main>, <section> children, or .jmw-wrap) is handled too.
- * Add site-wide CSS in Code Snippets.
+ * Only the page's own content (#main) is touched: HTML boxes in the Blocksy header, footer and mobile menu,
+ * and post comments (.ct-comment-content), are .entry-content too and keep their natural size.
+ * :where(...) adds no weight, so any site CSS that overrode these rules before still does.
+ * Add site-wide CSS in FluentSnippets.
  */
 html, body { overflow-x: clip; }
 /* 100cqw = the page's width (without the scrollbar). The content width matches Blocksy's own. */
 #main { container-type: inline-size; }
-.entry-content {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) {
   --jmw-content: min(var(--theme-block-max-width, 1290px), var(--theme-container-edge-spacing, 90vw));
   --jmw-pad: max(0px, calc((100cqw - var(--jmw-content)) / 2));
 }
 
-.entry-content > :not(.jmw-contained, .alignwide, img, iframe, video, hr, br, script, style, link) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) > :not(.jmw-contained, .alignwide, img, iframe, video, hr, br, script, style, link) {
   box-sizing: border-box;
   width: 100cqw;
   max-width: 100cqw;
@@ -41,37 +44,37 @@ html, body { overflow-x: clip; }
 }
 /* Content stays at the page width. A section marked alignfull keeps Blocksy's own way of doing this
    (an inner .is-width-constrained), so a full-width photo inside it can still reach the edges. */
-.entry-content > :not(.alignfull, .jmw-contained, .alignwide, img, iframe, video, hr, br, script, style, link) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) > :not(.alignfull, .jmw-contained, .alignwide, img, iframe, video, hr, br, script, style, link) {
   padding-left: var(--jmw-pad) !important;
   padding-right: var(--jmw-pad) !important;
 }
 
 /* A wrapper around the sections: full width itself, its sections get the edge-to-edge treatment instead. */
-.entry-content > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) {
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
-.entry-content > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) > :not(.jmw-contained, script, style) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) > :not(.jmw-contained, script, style) {
   box-sizing: border-box;
   width: auto;
   max-width: none;
   margin-left: 0;
   margin-right: 0;
 }
-.entry-content > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) > :not(.alignfull, .jmw-contained, script, style) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) > :is(main, .jmw-wrap, :has(> section)):not(.jmw-contained) > :not(.alignfull, .jmw-contained, script, style) {
   padding-left: var(--jmw-pad) !important;
   padding-right: var(--jmw-pad) !important;
 }
 
 /* Edge to edge: one section, or the whole page. (#jmw-edge never exists; it only makes this rule win.) */
-.entry-content .jmw-edge:is(.jmw-edge, #jmw-edge),
-.jmw-edge-page .entry-content > :not(.jmw-contained),
-.jmw-edge-page .entry-content > :is(main, .jmw-wrap, :has(> section)) > :not(.jmw-contained):is(*, #jmw-edge) {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) .jmw-edge:is(.jmw-edge, #jmw-edge),
+.jmw-edge-page :where(#main) .entry-content:where(:not(.ct-comment-content)) > :not(.jmw-contained),
+.jmw-edge-page :where(#main) .entry-content:where(:not(.ct-comment-content)) > :is(main, .jmw-wrap, :has(> section)) > :not(.jmw-contained):is(*, #jmw-edge) {
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
-.entry-content .jmw-edge .is-width-constrained,
-.jmw-edge-page .entry-content .is-width-constrained {
+:where(#main) .entry-content:where(:not(.ct-comment-content)) .jmw-edge .is-width-constrained,
+.jmw-edge-page :where(#main) .entry-content:where(:not(.ct-comment-content)) .is-width-constrained {
   width: auto;
   max-width: none;
 }
