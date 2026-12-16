@@ -16,12 +16,16 @@ add_action( 'rest_api_init', function () {
 			return current_user_can( 'edit_posts' );
 		},
 		'callback'            => function () {
-			return rest_ensure_response( array(
+			$info = array(
 				'product' => 'Just My Website',
 				'version' => JMW_VERSION,
 				'parent'  => 'blocksy',
 				'site'    => home_url( '/' ),
-			) );
+			);
+			if ( function_exists( 'jmw_antispam_summary' ) ) {
+				$info['antispam'] = jmw_antispam_summary(); // counts and switches only, never the field names or key
+			}
+			return rest_ensure_response( $info );
 		},
 	) );
 } );

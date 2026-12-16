@@ -25,7 +25,6 @@ function jmw_plugin_list() {
 		array( 'slug' => 'blocksy-companion', 'name' => 'Blocksy Companion', 'group' => 'required', 'source' => 'wporg', 'also' => array( 'blocksy-companion-pro', 'Blocksy Companion (Premium)', 'Blocksy Companion Pro' ), 'why' => 'Extra Blocksy features used by this theme. Blocksy Companion (Premium) counts too.' ),
 		array( 'slug' => 'classic-widgets', 'name' => 'Classic Widgets', 'group' => 'required', 'source' => 'wporg', 'why' => 'The classic widget screen, used for the footer.' ),
 		array( 'slug' => 'easy-code-manager', 'name' => 'FluentSnippets', 'group' => 'required', 'source' => 'wporg', 'also' => array( 'code-snippets', 'Fluent Snippets', 'Code Snippets' ), 'why' => 'Holds all custom CSS and code, one named snippet per job. Code Snippets still counts while migrating.' ),
-		array( 'slug' => 'honeypot', 'name' => 'WP Armour', 'group' => 'required', 'source' => 'wporg', 'why' => 'Stops spam on forms and the login page.' ),
 		array( 'slug' => 'autodescription', 'name' => 'The SEO Framework', 'group' => 'required', 'source' => 'wporg', 'why' => 'Page titles, descriptions and search settings.' ),
 		array( 'slug' => 'redirection', 'name' => 'Redirection', 'group' => 'required', 'source' => 'wporg', 'why' => 'Keeps old addresses working when a page moves.' ),
 		array( 'slug' => 'litespeed-cache', 'name' => 'LiteSpeed Cache', 'group' => 'required', 'source' => 'wporg', 'why' => 'Speed. Clear it after changes.' ),
@@ -35,13 +34,10 @@ function jmw_plugin_list() {
 		array( 'slug' => 'fluent-crm', 'name' => 'FluentCRM', 'group' => 'required', 'source' => 'wporg', 'why' => 'One record per person: form entries, sign-ups and history.' ),
 		array( 'slug' => 'classic-editor', 'name' => 'Classic Editor', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'The older editing screen, for sites that write pages in HTML.' ),
 		array( 'slug' => 'modern-events-calendar-lite', 'name' => 'Modern Events Calendar Lite', 'group' => 'shelf', 'source' => 'bundled', 'why' => 'Events and repeating events, when the site needs a calendar.' ),
-		array( 'slug' => 'blocksy-companion-pro', 'name' => 'Blocksy Companion (Premium)', 'group' => 'shelf', 'source' => 'premium', 'also' => array( 'Blocksy Companion (Premium)', 'Blocksy Companion Pro' ), 'url' => 'https://creativethemes.com/blocksy/pricing/', 'why' => 'Blocksy\'s paid extras, for sites with a licence.' ),
-		array( 'slug' => 'fluenthub', 'name' => 'FluentHub', 'group' => 'shelf', 'source' => 'premium', 'also' => array( 'FluentHub', 'fluent-hub' ), 'url' => 'https://wpmanageninja.com/fluenthub/', 'why' => 'One dashboard for the Fluent plugins, and a way for AI assistants to work with them.' ),
 		array( 'slug' => 'userswp', 'name' => 'UsersWP', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Member logins, sign-up and profiles, when the site needs them.' ),
-		array( 'slug' => 'pwa-for-wp', 'name' => 'PWA for WP', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Lets visitors add the site to their phone like an app.' ),
-		array( 'slug' => 'code-snippets', 'name' => 'Code Snippets', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Legacy snippet manager for older sites while moving snippets to FluentSnippets.' ),
 		array( 'slug' => 'fluent-boards', 'name' => 'Fluent Boards', 'group' => 'shelf', 'source' => 'wporg', 'also' => array( 'fluent-boards-pro', 'Fluent Boards Pro', 'Fluent Boards - Project Management Tool' ), 'why' => 'Visual project and task boards inside WordPress.' ),
 		array( 'slug' => 'wp-to-buffer', 'name' => 'WP to Buffer', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Automatically shares new blog posts to social media through Buffer.' ),
+		array( 'slug' => 'honeypot', 'name' => 'WP Armour', 'group' => 'shelf', 'source' => 'wporg', 'why' => 'Optional extra spam blocker. Turn it on only if you are not using the theme\'s own protection.' ),
 	);
 	return apply_filters( 'jmw_plugin_list', $list );
 }
@@ -221,6 +217,9 @@ function jmw_render_setup_page() {
 	echo '<div class="wrap"><h1>Just My Website</h1>';
 	if ( function_exists( 'jmw_render_about' ) ) {
 		jmw_render_about();
+	}
+	if ( function_exists( 'jmw_render_antispam_box' ) ) {
+		jmw_render_antispam_box();
 	}
 	echo '<h2 style="margin-top:28px">Plugin checklist</h2>';
 	echo '<p>Every Just My Website site uses the plugins below. <strong>Required</strong> plugins stay switched on; if you use something else instead, press Skip. <strong>Shelf</strong> plugins are only added or switched on when the site needs them, so they never need attention.</p>';

@@ -3,7 +3,7 @@ Contributors: Jones E Designs
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,7 @@ Just My Website is a child theme for the free Blocksy theme. Install Blocksy fir
 
 * Login screens use your logo and Blocksy colours.
 * Plugin checklist under Appearance › Just My Website, with Install and Activate buttons.
+* Spam protection for forms, comments, sign-in and checkout, with no puzzles for visitors. Works with LiteSpeed Cache, and pauses itself while WP Armour is active.
 * Pages whose web address starts with "preview-" stay out of search engines, the sitemap and site search.
 * Modern Events Calendar follows your Blocksy colours and fonts.
 * Update notices in WordPress when a new version is released.
@@ -28,6 +29,12 @@ Captain Max can look after your Just My Website site for you: https://captainmax
 * Theme image: original artwork for Jones E Designs.
 
 == Changelog ==
+
+= 1.4.6 =
+* Built-in spam protection: a hidden check that real browsers pass and spam bots fail, on Fluent Forms, comments, WordPress sign-in, lost password and sign-up (including Blocksy's account pop-up), WooCommerce and UsersWP. Sign-in is checked even when the password is right. The field names and key are random for each site and work with LiteSpeed Cache, which is told never to combine, defer or delay the script. Apps using the REST API, application passwords, WP-CLI, XML-RPC, passkeys and express payment buttons are never blocked. It pauses itself while WP Armour is active.
+* Appearance › Just My Website: a Spam protection box with today's and all-time blocked counts, an on/off switch, a Blocked words list, Rotate keys and Reset stats.
+* REST: /v1/info includes a spam protection summary (never the keys); administrators can get new keys with POST /v1/antispam/rotate, for example after copying a site.
+* Plugin checklist: WP Armour moves to the shelf, as an optional extra spam blocker for sites not using the theme's own protection. Code Snippets, PWA for WP, Blocksy Companion (Premium) and FluentHub leave the shelf; Blocksy Companion (Premium) still counts as Blocksy Companion, and Code Snippets as FluentSnippets.
 
 = 1.4.5 =
 * Full-width sections now apply only to page and post content. HTML boxes in the Blocksy header, footer and mobile menu, and post comments, keep their natural size instead of stretching across the screen.
